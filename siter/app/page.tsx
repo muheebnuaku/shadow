@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 
 export default function Home() {
@@ -173,13 +174,13 @@ export default function Home() {
 
           {/* Desktop nav */}
           <nav className="hidden gap-8 md:flex items-center text-sm font-medium">
-            <a onClick={() => setMobileOpen(false)} href="#services" className="hover:text-orange-600 transition-colors duration-300">Services</a>
+            <Link href="/services" className="hover:text-orange-600 transition-colors duration-300">Services</Link>
             <a onClick={() => setMobileOpen(false)} href="#projects" className="hover:text-orange-600 transition-colors duration-300">Projects</a>
             <a onClick={() => setMobileOpen(false)} href="#process" className="hover:text-orange-600 transition-colors duration-300">Process</a>
             <a onClick={() => setMobileOpen(false)} href="#testimonials" className="hover:text-orange-600 transition-colors duration-300">Testimonials</a>
-            <a onClick={() => setMobileOpen(false)} href="#contact" className="rounded-lg bg-orange-600 px-6 py-2.5 text-white font-semibold shadow-lg hover:bg-orange-700 transform hover:-translate-y-0.5 transition-all duration-300">
+            <Link href="/quote" className="rounded-lg bg-orange-600 px-6 py-2.5 text-white font-semibold shadow-lg hover:bg-orange-700 transform hover:-translate-y-0.5 transition-all duration-300">
               Get a Quote
-            </a>
+            </Link>
           </nav>
 
           {/* Mobile menu button */}
@@ -225,14 +226,14 @@ export default function Home() {
               </div>
 
               <nav className="flex flex-col gap-4">
-                <a onClick={() => setMobileOpen(false)} href="#services" className="py-2 font-medium hover:text-orange-600">Services</a>
+                <Link href="/services" onClick={() => setMobileOpen(false)} className="py-2 font-medium hover:text-orange-600">Services</Link>
                 <a onClick={() => setMobileOpen(false)} href="#projects" className="py-2 font-medium hover:text-orange-600">Projects</a>
                 <a onClick={() => setMobileOpen(false)} href="#process" className="py-2 font-medium hover:text-orange-600">Process</a>
                 <a onClick={() => setMobileOpen(false)} href="#testimonials" className="py-2 font-medium hover:text-orange-600">Testimonials</a>
               </nav>
 
               <div className="mt-auto">
-                <a href="#contact" onClick={() => setMobileOpen(false)} className="block text-center rounded-lg bg-orange-600 text-white py-3 font-semibold">Get a Quote</a>
+                <Link href="/quote" onClick={() => setMobileOpen(false)} className="block text-center rounded-lg bg-orange-600 text-white py-3 font-semibold">Get a Quote</Link>
               </div>
             </div>
           </aside>
@@ -241,7 +242,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center pt-20 pb-32">
-        <div className="mx-auto max-w-7xl px-6 flex flex-col-reverse gap-16 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto max-w-7xl px-6 flex flex-col gap-16 md:flex-row md:items-center md:justify-between">
           <div className="md:w-1/2 space-y-8">
             <div className="space-y-6">
               <h1 className="text-5xl md:text-6xl font-black leading-tight bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-300 bg-clip-text text-transparent">
@@ -255,22 +256,22 @@ export default function Home() {
                 Experience, quality, and transparency in every project.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a 
-                href="#contact" 
-                className="group relative rounded-xl bg-orange-600 px-8 py-4 text-white font-semibold shadow-2xl hover:shadow-orange-500/25 transition-all duration-500 transform hover:-translate-y-1 hover:scale-105 overflow-hidden"
+            <div className="flex flex-row gap-3 sm:gap-4">
+              <Link 
+                href="/quote" 
+                className="group relative flex-1 sm:flex-none rounded-xl bg-orange-600 px-4 sm:px-8 py-4 text-white font-semibold text-sm sm:text-base text-center shadow-2xl hover:shadow-orange-500/25 transition-all duration-500 transform hover:-translate-y-1 hover:scale-105 overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-orange-600 to-orange-700 group-hover:from-orange-700 group-hover:to-orange-800 transition-all duration-500"></div>
                 <span className="relative">Request Free Quote</span>
-              </a>
-              <a 
-                href="#services" 
-                className="group rounded-xl border-2 border-zinc-300 dark:border-zinc-700 px-8 py-4 font-semibold transition-all duration-500 transform hover:-translate-y-1 hover:border-orange-600"
+              </Link>
+              <Link 
+                href="/services" 
+                className="group flex-1 sm:flex-none rounded-xl border-2 border-zinc-300 dark:border-zinc-700 px-4 sm:px-8 py-4 font-semibold text-sm sm:text-base text-center transition-all duration-500 transform hover:-translate-y-1 hover:border-orange-600"
               >
                 <span className="bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-300 bg-clip-text text-transparent group-hover:from-orange-600 group-hover:to-orange-800">
                   Our Services
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center">
@@ -405,55 +406,56 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 bg-zinc-50 dark:bg-zinc-800">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black mb-6 bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-300 bg-clip-text text-transparent">
+      <section id="testimonials" className="py-12 md:py-20 bg-zinc-50 dark:bg-zinc-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 md:mb-6 bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-300 bg-clip-text text-transparent">
               Client Testimonials
             </h2>
-            <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto px-4">
               Hear what our clients have to say about their experience working with us.
             </p>
           </div>
           <div className="max-w-4xl mx-auto">
-            <div className="relative bg-white dark:bg-zinc-800 rounded-2xl p-8 shadow-xl border border-zinc-200 dark:border-zinc-700">
-              {testimonials.map((testimonial, index) => (
-                <div
-                  key={testimonial.id}
-                  className={`absolute inset-0 p-8 transition-all duration-500 ease-in-out ${
-                    index === activeTestimonial
-                      ? "opacity-100 translate-x-0"
-                      : index < activeTestimonial
-                      ? "opacity-0 -translate-x-8"
-                      : "opacity-0 translate-x-8"
-                  }`}
-                >
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="text-orange-500 text-xl">★</span>
-                    ))}
-                  </div>
-                  <p className="text-xl text-zinc-700 dark:text-zinc-300 italic mb-6 leading-relaxed">
-                    "{testimonial.text}"
-                  </p>
-                  <div className="flex items-center justify-between">
+            <div className="relative bg-white dark:bg-zinc-800 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+              <div className="relative min-h-[320px] sm:min-h-[280px] md:min-h-[240px]">
+                {testimonials.map((testimonial, index) => (
+                  <div
+                    key={testimonial.id}
+                    className={`absolute inset-0 p-6 sm:p-8 md:p-10 flex flex-col transition-all duration-500 ease-in-out ${
+                      index === activeTestimonial
+                        ? "opacity-100 translate-x-0 pointer-events-auto"
+                        : index < activeTestimonial
+                        ? "opacity-0 -translate-x-8 pointer-events-none"
+                        : "opacity-0 translate-x-8 pointer-events-none"
+                    }`}
+                  >
+                    <div className="flex items-center gap-1 mb-4">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <span key={i} className="text-orange-500 text-xl sm:text-2xl">★</span>
+                      ))}
+                    </div>
+                    <p className="text-base sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-300 italic mb-6 leading-relaxed flex-grow">
+                      "{testimonial.text}"
+                    </p>
                     <div>
-                      <div className="font-bold text-lg text-zinc-900 dark:text-white">
+                      <div className="font-bold text-base sm:text-lg text-zinc-900 dark:text-white">
                         {testimonial.name}
                       </div>
-                      <div className="text-zinc-600 dark:text-zinc-400">
+                      <div className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
                         {testimonial.company}
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-              <div className="flex justify-center gap-2 mt-8 pt-8 border-t border-zinc-200 dark:border-zinc-700">
+                ))}
+              </div>
+              <div className="flex justify-center gap-2 sm:gap-3 py-6 border-t border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setActiveTestimonial(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    aria-label={`View testimonial ${index + 1}`}
+                    className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
                       index === activeTestimonial
                         ? "bg-orange-600 scale-125"
                         : "bg-zinc-300 dark:bg-zinc-600 hover:bg-orange-400"
@@ -477,12 +479,12 @@ export default function Home() {
               Get a free consultation and quote for your construction project. Let's build something amazing together.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="#contact" 
+              <Link 
+                href="/quote" 
                 className="group bg-white text-orange-600 px-8 py-4 rounded-xl font-bold shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-1 hover:scale-105"
               >
                 Start Your Project
-              </a>
+              </Link>
               <a 
                 href="tel:+1234567890" 
                 className="group border-2 border-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1"
@@ -513,7 +515,7 @@ export default function Home() {
             <div className="space-y-4">
               <h4 className="text-lg font-bold text-white">Quick Links</h4>
               <div className="space-y-2">
-                <a href="#services" className="block hover:text-orange-400 transition-colors duration-300">Services</a>
+                <Link href="/services" className="block hover:text-orange-400 transition-colors duration-300">Services</Link>
                 <a href="#projects" className="block hover:text-orange-400 transition-colors duration-300">Projects</a>
                 <a href="#process" className="block hover:text-orange-400 transition-colors duration-300">Our Process</a>
                 <a href="#testimonials" className="block hover:text-orange-400 transition-colors duration-300">Testimonials</a>
